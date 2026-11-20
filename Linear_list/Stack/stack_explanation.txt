@@ -1,0 +1,33 @@
+1.顺序栈通过顺序表（具体实现为数组或指针）来组织数据本身，记录栈顶和栈底位置来实现出栈和入栈操作；
+2.链表栈通过链表方式组织数据，一般需要头节点或哨兵节点来标记栈顶位置（栈顶节点为首个元素的节点，head->next），入栈即为链表的头插法
+
+
+1.顺序栈数据结构：
+
+数组形式：数组和索引
+typedef /**/ dataType;
+typedef struct seq_stack
+{
+    dataType data[MAXSIZE]; //保存数据的数组
+    int top;       //记录栈顶位置，性质为索引数字
+} seq_stack;
+
+或者
+指针形式：指针和长度
+
+typedef /**/ dataType
+typedef struct seq_stack
+{
+    datatype * buttom; //栈底指针
+    datatype * top; //栈顶指针
+    int length        //栈长度/深度
+} seq_stack;
+
+2.链表栈数据结构：
+
+typedef /**/ dataType
+typedef struct lin_stack
+{
+    dataType data; //数据域
+    struct lin_stack* next; //指针域    
+} lin_stack;

@@ -1,0 +1,28 @@
+顺序队列和链表队列同理
+
+1.顺序队列数据结构：
+
+数组形式：数组和队头、队尾指针
+typedef /**/ dataType
+typedef struct seq_queue
+{
+    dataType data[MAXSIZE];  // 保存数据的数组
+    int front; // 队头指针
+    int rear; // 队尾指针
+}seq_queue
+
+2.链表栈数据结构：
+
+队列节点指针和队整体形式
+typedef /**/ dataType
+typedef struct queue_node
+{
+    dataType data;
+    struct queue_node *next;
+}queue_node,*queue_ptr
+
+typedef struct
+{
+    queue_ptr front;
+    queue_ptr rear;
+}linked_queue
