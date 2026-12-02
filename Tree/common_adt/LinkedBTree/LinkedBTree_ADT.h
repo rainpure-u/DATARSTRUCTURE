@@ -1,5 +1,5 @@
-#ifndef BTREE_ADT_H
-#define BTREE_ADT_H
+#ifndef LINKEDBTREE_ADT_H
+#define LINKEDBTREE_ADT_H
 
 // 二叉树采用链式存储
 

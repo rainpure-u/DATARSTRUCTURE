@@ -47,7 +47,7 @@ int main(){
                 get_top_s_stack(&mystack);
                 break;
             case 6:
-                get_buttom_s_stack(&mystack);
+                get_bottom_s_stack(&mystack);
                 break;
             case 7:
                 is_empty_s_stack(&mystack);

@@ -1,7 +1,6 @@
 #include "stack_service.h"
 #include "stack_f_ADT.h"
 #include <stdio.h>
-#define ERROR -1
 
 void init_s_stack(stack *S)
 {
@@ -14,7 +13,7 @@ void is_empty_s_stack(stack *S)
     {
         printf("栈为空！\n");
     }
-    else if(is_empty_stack(S) == ERROR)
+    else if(is_empty_stack(S) == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
@@ -30,7 +29,7 @@ void is_full_s_stack(stack *S)
     {
         printf("栈已满！\n");
     }
-    else if(is_full_stack(S) == ERROR)
+    else if(is_full_stack(S) == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
@@ -46,11 +45,11 @@ void push_s_stack(stack *S)
     printf("请输入要压入的元素：");
     scanf("%d", &e);
 
-    if (push_stack(S, e) == 1)
+    if (push_stack(S, e) == STACK_OK)
     {
         printf("压入成功！\n");
     }
-    else if(push_stack(S, e) == ERROR)
+    else if(push_stack(S, e) == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
@@ -63,12 +62,12 @@ void push_s_stack(stack *S)
 void pop_s_stack(stack *S)
 {
     int ac_e = 0;
-    if (pop_stack(S, &ac_e) == 1)
+    if (pop_stack(S, &ac_e) == STACK_OK)
     {
         printf("弹出成功！\n");
         printf("弹出的元素为：%d\n", ac_e);
     }
-    else if(pop_stack(S, &ac_e) == ERROR)
+    else if(pop_stack(S, &ac_e) == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
@@ -80,11 +79,11 @@ void pop_s_stack(stack *S)
 
 void clear_s_stack(stack *S)
 {
-    if (clear_stack(S) == 1)
+    if (clear_stack(S) == STACK_OK)
     {
         printf("清空成功！\n");
     }
-    else if(clear_stack(S) == ERROR)
+    else if(clear_stack(S) == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
@@ -96,7 +95,7 @@ void clear_s_stack(stack *S)
 
 void get_length_s_stack(stack *S)
 {
-    if (get_length_stack(S) == ERROR)
+    if (get_length_stack(S) == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
@@ -108,33 +107,37 @@ void get_length_s_stack(stack *S)
 
 void get_top_s_stack(stack *S)
 {
-    if (get_top_stack(S) == 0)
+    dataType e;
+    int status = get_top_stack(S, &e);
+    if (status == STACK_NONE)
     {
         printf("栈为空，没有栈顶元素\n");
     }
-    else if(get_top_stack(S) == ERROR)
+    else if(status == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
     else
     {
-        printf("栈顶元素为：%d\n", get_top_stack(S));
+        printf("栈顶元素为：%d\n", e);
     }
 }
 
-void get_buttom_s_stack(stack *S)
+void get_bottom_s_stack(stack *S)
 {
-    if (get_buttom_stack(S) == 0)
+    dataType e;
+    int status = get_bottom_stack(S, &e);
+    if (status == STACK_NONE)
     {
         printf("栈为空，没有栈底元素\n");
     }
-    else if(get_buttom_stack(S) == ERROR)
+    else if(status == STACK_ERROR)
     {
         printf("栈异常！\n");
     }
     else
     {
-        printf("栈底元素为：%d\n", get_buttom_stack(S));
+        printf("栈底元素为：%d\n", e);
     }
 }
 

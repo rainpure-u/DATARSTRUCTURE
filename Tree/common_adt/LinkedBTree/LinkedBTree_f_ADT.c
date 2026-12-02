@@ -1,5 +1,7 @@
-#include "Btree_f_ADT.h"
-#include "Btree_ADT.h"
+#include "LinkedBTree_f_ADT.h"
+#include "LinkedBTree_ADT.h"
+#include "Stack_f_ADT.h"
+#include "Queue_f_ADT.h"
 #include <iso646.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -372,7 +374,30 @@ void PostOrderRe(BTree tree)
 
 void LevelOrder(BTree tree)
 {
-    
+    if(tree == NULL)
+    {
+        return;
+    }
+
+    Queue queue;  // 初始化队列
+    InitQueue(&queue);
+
+    Enqueue(&queue,tree); // 根节点入队
+
+    while(!QueueEmpty(&queue))
+    {
+        BTreeNode* cur = NULL;
+        Dequeue(&queue, &cur); // 队头出队并访问、输出
+        if(cur->lchild != NULL)
+        {
+            Enqueue(&queue,cur->lchild); // 左孩子入队
+        }
+        if(cur->rchild != NULL)
+        {
+            Enqueue(&queue,cur->rchild); // 右孩子入队
+        }
+        printf("%c",cur->data); // 输出当前节点
+    }
 }
 
 int GetHeight(BTree tree)
@@ -437,4 +462,17 @@ int GetDegree2Num(BTree tree)
 int GetDegree1Num(BTree tree)
 {
     return GetNum(tree) - GetLeafNum(tree) - GetDegree2Num(tree);
+}
+
+void DeleteTree(BTree *tree)
+{
+    if(tree == NULL || *tree == NULL)
+    {
+        return;
+    }
+
+    DeleteTree(&(*tree)->lchild); // 先递归销毁左子树
+    DeleteTree(&(*tree)->rchild); // 再递归销毁右子树
+    free(*tree); // 最后释放当前节点
+    *tree = NULL; // 置空，避免悬空指针
 }

@@ -72,18 +72,30 @@ endif()
 # 五、字符串
 
 # 六、树和二叉树
+# 树模块公共 ADT 库（二叉树节点 + 顺序栈/顺序队列）
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Tree/common_adt")
+    add_subdirectory("Tree/common_adt")
+else()
+    message(WARNING "Skipping missing subdirectory: Tree/common_adt")
+endif()
+
 # 顺序二叉树（略）
 
 # 链式二叉树（略）
 
 # 遍历二叉树
-if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Tree/TraversingBinaryTree")
-    add_subdirectory("Tree/TraversingBinaryTree")
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Tree/Traversing_binary_tree")
+    add_subdirectory("Tree/Traversing_binary_tree")
 else()
-    message(WARNING "Skipping missing subdirectory: Tree/TraversingBinaryTree")
+    message(WARNING "Skipping missing subdirectory: Tree/Traversing_binary_tree")
 endif()
 
 # 线索二叉树
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Tree/Threaded_binary_tree")
+    add_subdirectory("Tree/Threaded_binary_tree")
+else()
+    message(WARNING "Skipping missing subdirectory: Tree/Threaded_binary_tree")
+endif()
 
 # 树和森林
 

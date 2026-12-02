@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 
 int BF(char *S,char *T,int pos) //pos为主串起始位置
 {
@@ -14,7 +13,7 @@ int BF(char *S,char *T,int pos) //pos为主串起始位置
         }
         else
         {
-            i = i-j+1;
+            i = i-j+1;  // i回溯到主串的下一个字符重新开始比较，一个一个依次比较
             j = 0;
         }
     }

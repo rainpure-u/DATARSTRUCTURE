@@ -1,6 +1,5 @@
 #include "queue_f_ADT.h"
 #include <stdio.h>
-#define ERROR -1
 
 void init_s_queue(queue *Q)
 {
@@ -13,7 +12,7 @@ void is_empty_s_queue(queue *Q)
     {
         printf("队列为空！\n");
     }
-    else if(is_empty_queue(Q) == ERROR)
+    else if(is_empty_queue(Q) == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
@@ -29,7 +28,7 @@ void is_full_s_queue(queue *Q)
     {
         printf("队列已满！\n");
     }
-    else if(is_full_queue(Q) == ERROR)
+    else if(is_full_queue(Q) == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
@@ -44,11 +43,11 @@ void enqueue_s_queue(queue *Q)
     int e;
     printf("请输入要入队的元素：");
     scanf("%d", &e);
-    if (enqueue(Q, e) == 1)
+    if (enqueue(Q, e) == QUEUE_OK)
     {
         printf("入队成功！\n");
     }
-    else if(enqueue(Q, e) == ERROR)
+    else if(enqueue(Q, e) == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
@@ -61,12 +60,12 @@ void enqueue_s_queue(queue *Q)
 void dequeue_s_queue(queue *Q)
 {
     int ac_e= 0;
-    if(dequeue(Q, &ac_e) == 1)
+    if(dequeue(Q, &ac_e) == QUEUE_OK)
     {
         printf("出队成功！\n");
         printf("出队的元素为：%d\n", ac_e);
     }
-    else if(dequeue(Q, &ac_e) == ERROR)
+    else if(dequeue(Q, &ac_e) == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
@@ -78,11 +77,11 @@ void dequeue_s_queue(queue *Q)
 
 void clear_s_queue(queue *Q)
 {
-    if(clear_queue(Q) == 1)
+    if(clear_queue(Q) == QUEUE_OK)
     {
         printf("清空成功！\n");
     }
-    else if(clear_queue(Q) == ERROR)
+    else if(clear_queue(Q) == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
@@ -94,7 +93,7 @@ void clear_s_queue(queue *Q)
 
 void get_length_s_queue(queue *Q)
 {
-    if(get_length_queue(Q) == ERROR)
+    if(get_length_queue(Q) == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
@@ -106,17 +105,19 @@ void get_length_s_queue(queue *Q)
 
 void get_front_s_queue(queue *Q)
 {
-    if(get_front_queue(Q) == 0)
+    dataType e;
+    int status = get_front_queue(Q, &e);
+    if(status == QUEUE_NONE)
     {
         printf("队列为空,没有队头元素\n");
     }
-    else if(get_front_queue(Q) == ERROR)
+    else if(status == QUEUE_ERROR)
     {
         printf("队列异常！\n");
     }
     else
     {
-        printf("队列的队头元素为：%d\n", get_front_queue(Q));
+        printf("队列的队头元素为：%d\n", e);
     }
 }
 

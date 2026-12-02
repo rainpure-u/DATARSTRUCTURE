@@ -12,7 +12,7 @@ void pop_s_stack(stack *S);
 void clear_s_stack(stack *S);
 void get_length_s_stack(stack *S);
 void get_top_s_stack(stack *S);
-void get_buttom_s_stack(stack *S);
+void get_bottom_s_stack(stack *S);
 void display_s_stack(stack *S);
 
 #endif 

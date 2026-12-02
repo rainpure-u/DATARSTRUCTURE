@@ -35,7 +35,7 @@ bool StackEmpty(Stack *stack)
     return stack->top == -1;
 }
 
-int GetLength(Stack *stack)
+int GetStackLength(Stack *stack)
 {
     return stack->top + 1;
 }

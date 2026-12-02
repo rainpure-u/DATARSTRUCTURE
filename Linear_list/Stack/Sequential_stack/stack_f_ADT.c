@@ -1,9 +1,6 @@
-#include "stack_ADT.h"
+#include "stack_f_ADT.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-
-#define ERROR -1
 
 // 1.初始化栈为空栈
 void init_stack(stack *S) 
@@ -27,7 +24,7 @@ int is_empty_stack(stack *S)
 {
   if (S == NULL || S->data == NULL) // 栈不存在或栈内存分配失败时
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   return (S->top == -1) ? 1 : 0;
 }
@@ -37,7 +34,7 @@ int is_full_stack(stack *S)
 {
   if (S == NULL || S->data == NULL) 
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   return (S->top >= MAXSIZE - 1) ? 1 : 0;
 }
@@ -46,7 +43,7 @@ int get_length_stack(stack *S)
 {
   if (S == NULL || S->data == NULL) // 栈不存在或栈内存分配失败时
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   if(is_full_stack(S))
   {
@@ -60,32 +57,32 @@ int push_stack(stack *S, dataType e)
 {
   if (S == NULL || S->data == NULL )
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   if (is_full_stack(S))
   {
-    return 0;
+    return STACK_NONE;
   }
 
   S->top++;
   S->data[S->top] = e;
-  return 1;
+  return STACK_OK;
 }
 
 // 5.将元素弹出栈（栈顶）
 int pop_stack(stack *S, dataType *e) 
 {
-  if (S == NULL || e == NULL) 
+  if (S == NULL || S->data == NULL || e == NULL) 
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   if (is_empty_stack(S))
   {
-    return 0;
+    return STACK_NONE;
   }
   *e = S->data[S->top];
   S->top--;
-  return 1;
+  return STACK_OK;
 }
 
 // 6.清空栈
@@ -93,43 +90,45 @@ int clear_stack(stack *S)
 {
   if (S == NULL || S->data == NULL) 
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   if(is_empty_stack(S))
   {
-    return 0;
+    return STACK_NONE;
   }
 
   S->top = -1;
-  return 1;
+  return STACK_OK;
 }
 
 // 7.获取栈顶元素
-dataType get_top_stack(stack *S) 
+int get_top_stack(stack *S, dataType *e) 
 {
-  if (S == NULL || S->data == NULL) 
+  if (S == NULL || S->data == NULL || e == NULL) 
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   if (is_empty_stack(S))
   {
-    return 0;
+    return STACK_NONE;
   }
-  return S->data[S->top];
+  *e = S->data[S->top];
+  return STACK_OK;
 }
 
 // 8.获取栈底元素
-dataType get_buttom_stack(stack *S) 
+int get_bottom_stack(stack *S, dataType *e) 
 {
-  if (S == NULL || S->data == NULL) 
+  if (S == NULL || S->data == NULL || e == NULL) 
   {
-    return ERROR;
+    return STACK_ERROR;
   }
   if (is_empty_stack(S))
   {
-    return 0;
+    return STACK_NONE;
   }
-  return S->data[0];
+  *e = S->data[0];
+  return STACK_OK;
 }
 
 // 9.显示全栈

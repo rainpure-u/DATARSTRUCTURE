@@ -1,8 +1,8 @@
 #ifndef STACK_ADT_H
 #define STACK_ADT_H
-#include "Btree_ADT.h"
+#include "LinkedBTree_ADT.h"
 typedef BTreeNode* StackType;
-#define STACK_SIZE 100
+#define STACK_SIZE 1024
 
 // 存放二叉树节点的顺序栈
 typedef struct Stack{

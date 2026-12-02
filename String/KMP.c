@@ -1,29 +1,38 @@
 #include <stdio.h>
 #include <string.h>
-
+// 构造next数组，非常重要
 void getNext(char *T,int next[])
 {
-    int i,j;
-    int lenT = strlen(T);
-    next[0] = -1;
-    j = -1;
-    for(i=1;i<lenT;i++)
+    int i=1,j=0;
+    next[0]=-1;
+    next[1]=0;
+    while(i<strlen(T))
     {
-        while(j>=0 && T[i]!=T[j+1])
+        if(j==0 || T[i] == T[j])
+        {
+            ++i;++j;
+            // 若pi=pj ，字符匹配，则next[j+1] = next[j] + 1，找到最大前缀的长度+1
+            next[i] = j;
+        }
+        else
+        {
+            // 否则，失配，按照next[j]回退，也不必一个一个移动匹配
             j = next[j];
-        if(T[i]==T[j+1])
-            j++;
-        next[i] = j;
+        }
     }
 }
 
-int KMP(char *S,char *T,int next[],int pos) //pos为主串起始位置
+
+
+int KMP(char *S,char *T,int pos) //pos为主串起始位置
 {
     int i = pos;
     int j = 0;
+    int next[100];
+    getNext(T,next);
     while(S[i]!='\0' && T[j]!='\0')
     {
-        if(j==-1 || S[i]==T[j])
+        if(j==0 || S[i]==T[j])
         {
             i++;
             j++;
@@ -42,10 +51,7 @@ int KMP(char *S,char *T,int next[],int pos) //pos为主串起始位置
 int main()
 {
     char S[100]="helloworld",T[100]="world";
-    int next[100];
-
-    getNext(T,next);
-    int pos = KMP(S,T,next,0);
+    int pos = KMP(S,T,0);
     if(pos!=-1)
         printf("匹配成功，位置为：%d\n",pos);
     else

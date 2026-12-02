@@ -9,6 +9,6 @@ void Push(Stack *stack, StackType x);   // 将x入栈
 void Pop(Stack *stack, StackType *x);   // 将栈顶元素出栈，指针传递返回
 void GetTop(Stack *stack, StackType *x);   // 仅获取栈顶元素，指针传递返回，不做实质性出栈
 bool StackEmpty(Stack *stack);   // 判断栈是否为空
-int GetLength(Stack *stack);   // 获取栈的长度
+int GetStackLength(Stack *stack);   // 获取栈的长度
 
 #endif
